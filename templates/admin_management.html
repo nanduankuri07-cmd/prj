@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Admin Management</title>
+
+<script>
+
+// ❌ REMOVE ADD USER → ✅ ADD DELETE USER
+function deleteUser(){
+    fetch("/delete_user",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            userid: document.getElementById("userid").value
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        alert(data.message);
+    });
+}
+
+// ADD SUBJECT
+function addSubject(){
+    fetch("/add_subject",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            subjectid: document.getElementById("subid").value,
+            subjectname: document.getElementById("subname").value,
+            faculty: document.getElementById("faculty").value,
+            branch: document.getElementById("sub_branch").value,
+            section: document.getElementById("sub_section").value,
+            semester: document.getElementById("sub_sem").value
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        alert(data.message);
+    });
+}
+
+// ASSIGN FACULTY
+function assignFaculty(){
+    fetch("/assign_faculty",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            subjectid: document.getElementById("assign_subid").value,
+            faculty: document.getElementById("assign_faculty").value
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        alert(data.message);
+    });
+}
+
+</script>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f5efe9;
+}
+
+.header{
+    background:#d8a47f;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:30px;
+}
+
+.forms{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.form-box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    flex:1;
+    min-width:250px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#d8a47f;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    cursor:pointer;
+    width:100%;
+}
+
+button:hover{
+    background:#c18b65;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">Admin Management Panel ⚙</div>
+
+<div class="container">
+
+<div class="forms">
+
+<!-- ✅ DELETE USER -->
+<div class="form-box">
+<h3>Delete User 🗑</h3>
+<input type="text" id="userid" placeholder="User ID">
+<button onclick="deleteUser()">Delete User</button>
+</div>
+
+<!-- ADD SUBJECT -->
+<div class="form-box">
+<h3>Add Subject 📚</h3>
+<input type="text" id="subid" placeholder="Subject ID">
+<input type="text" id="subname" placeholder="Subject Name">
+<input type="text" id="faculty" placeholder="Faculty Name">
+<input type="text" id="sub_branch" placeholder="Branch">
+<input type="text" id="sub_section" placeholder="Section">
+<input type="text" id="sub_sem" placeholder="Semester">
+<button onclick="addSubject()">Add Subject</button>
+</div>
+
+<!-- ASSIGN FACULTY -->
+<div class="form-box">
+<h3>Assign Faculty 👨‍🏫</h3>
+<input type="text" id="assign_subid" placeholder="Subject ID">
+<input type="text" id="assign_faculty" placeholder="Faculty Name">
+<button onclick="assignFaculty()">Assign Faculty</button>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Smart Feedback Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+let pieChart, barChart;
+
+function loadData() {
+
+    let sem = document.getElementById("semester").value || "all";
+    let section = document.getElementById("section").value || "all";
+    let year = document.getElementById("year").value || "all";
+
+    fetch(`/get_feedback/${sem}?section=${section}&year=${year}`)
+    .then(res => res.json())
+    .then(data => {
+
+        if(!data.subjects || data.subjects.length === 0){
+            document.getElementById("progress").innerHTML = "<p>No data available</p>";
+            return;
+        }
+
+        let subjectAverages = data.subjects.map(s => {
+
+            let avg = (
+                Number(s.q1) + Number(s.q2) + Number(s.q3) + Number(s.q4) + Number(s.q5) +
+                Number(s.q6) + Number(s.q7) + Number(s.q8) + Number(s.q9) + Number(s.q10)
+            ) / 10;
+
+            return {
+                name: s.subjectname,
+                avg: avg,
+                total: Number(s.total_responses)
+            };
+        });
+
+        let total = subjectAverages.reduce((sum, s) => sum + s.total, 0);
+        let avg = subjectAverages.reduce((sum, s) => sum + s.avg, 0) / subjectAverages.length;
+
+        document.getElementById("total").innerText = total;
+        document.getElementById("avg").innerText = avg.toFixed(2);
+
+        let sorted = [...subjectAverages].sort((a,b)=>b.avg - a.avg);
+
+        document.getElementById("top").innerText = sorted[0].name;
+        document.getElementById("low").innerText = sorted[sorted.length - 1].name;
+
+        let insight = avg > 3.5 ? "Excellent teaching quality 🎉"
+                     : avg > 2.5 ? "Good but can improve 👍"
+                     : "Needs improvement ⚠";
+
+        document.getElementById("insight").innerText = insight;
+
+        // ===== PIE CHART =====
+        if(pieChart) pieChart.destroy();
+
+        let overall = data.overall || {};
+
+        pieChart = new Chart(document.getElementById("pieChart"), {
+            type:'pie',
+            data:{
+                labels: ["Q1","Q2","Q3","Q4","Q5","Q6","Q7","Q8","Q9","Q10"],
+                datasets:[{
+                    data: [
+                        Number(overall.q1 || 0), Number(overall.q2 || 0),
+                        Number(overall.q3 || 0), Number(overall.q4 || 0),
+                        Number(overall.q5 || 0), Number(overall.q6 || 0),
+                        Number(overall.q7 || 0), Number(overall.q8 || 0),
+                        Number(overall.q9 || 0), Number(overall.q10 || 0)
+                    ],
+                    backgroundColor: [
+                        "#FF6384","#36A2EB","#FFCE56","#4BC0C0","#9966FF",
+                        "#FF9F40","#8dd3c7","#fb8072","#80b1d3","#fdb462"
+                    ]
+                }]
+            }
+        });
+
+        // ===== BAR CHART =====
+        if(barChart) barChart.destroy();
+
+        barChart = new Chart(document.getElementById("barChart"), {
+            type:'bar',
+            data:{
+                labels: subjectAverages.map(s=>s.name),
+                datasets:[{
+                    label:"Average Rating",
+                    data: subjectAverages.map(s=>s.avg),
+                    backgroundColor:"#d8a47f"
+                }]
+            },
+            options:{
+                scales:{
+                    y:{
+                        beginAtZero:true,
+                        max:4
+                    }
+                }
+            }
+        });
+
+        // ===== PROGRESS =====
+        let progressHTML = "";
+
+        subjectAverages.forEach(s=>{
+            let percent = (s.avg / 4) * 100;
+
+            progressHTML += `
+            <div>
+                ${s.name} (${s.avg.toFixed(2)})
+                <div class="bar">
+                    <div class="fill" style="width:${percent}%"></div>
+                </div>
+            </div>`;
+        });
+
+        document.getElementById("progress").innerHTML = progressHTML;
+
+    })
+    .catch(err=>{
+        console.error(err);
+        alert("Error loading data");
+    });
+}
+
+
+// EXPORT
+function exportData(){
+    let sem = document.getElementById("semester").value || "all";
+    let section = document.getElementById("section").value || "all";
+    let year = document.getElementById("year").value || "all";
+
+    window.location.href = `/export_feedback/${sem}?section=${section}&year=${year}`;
+}
+
+// DARK MODE
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+
+// ADMIN PAGE
+function openAdminManagement() {
+    window.location.href = "/admin_management";
+}
+
+// LOAD DATA ON PAGE LOAD
+window.onload = loadData;
+
+</script>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f5efe9;
+transition:0.3s;
+}
+
+.dark{
+background:#1e1e1e;
+color:white;
+}
+
+.header{
+background:#d8a47f;
+color:white;
+padding:15px;
+text-align:center;
+font-size:22px;
+}
+
+.container{
+width:90%;
+margin:auto;
+}
+
+.cards{
+display:flex;
+gap:15px;
+margin:20px 0;
+flex-wrap:wrap;
+}
+
+.card{
+flex:1;
+min-width:150px;
+background:white;
+padding:15px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.dark .card{
+background:#2c2c2c;
+}
+
+.filter{
+text-align:center;
+margin:20px;
+}
+
+select{
+padding:10px;
+}
+
+.charts{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.chart-box{
+flex:1;
+min-width:300px;
+background:white;
+padding:15px;
+border-radius:10px;
+}
+
+.dark .chart-box{
+background:#2c2c2c;
+}
+
+.bar{
+background:#ddd;
+height:10px;
+border-radius:5px;
+margin:5px 0;
+}
+
+.fill{
+background:#d8a47f;
+height:10px;
+border-radius:5px;
+}
+
+button{
+background:#d8a47f;
+color:white;
+border:none;
+padding:8px;
+margin:5px;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">Smart Feedback Dashboard 🚀</div>
+
+<div class="container">
+
+<div class="cards">
+    <div class="card">Total<br><b id="total">0</b></div>
+    <div class="card">Avg<br><b id="avg">0</b></div>
+    <div class="card">Top<br><b id="top">-</b></div>
+    <div class="card">Low<br><b id="low">-</b></div>
+</div>
+
+<div class="card">
+    <span id="insight"></span>
+</div>
+
+<div class="filter">
+
+    <select id="semester" onchange="loadData()">
+        <option value="all">All Semesters</option>
+        <option value="1stsem">Sem 1</option>
+        <option value="2ndsem">Sem 2</option>
+    </select>
+
+    <select id="year" onchange="loadData()">
+        <option value="all">All Years</option>
+        <option value="1styear">1st Year</option>
+        <option value="2ndyear">2nd Year</option>
+        <option value="3rdyear">3rd Year</option>
+        <option value="4thyear">4th Year</option>
+    </select>
+
+    <select id="section" onchange="loadData()">
+        <option value="all">All Sections</option>
+        <option value="A">Section A</option>
+        <option value="B">Section B</option>
+        <option value="C">Section C</option>
+        <option value="D">Section D</option>
+    </select>
+
+    <button onclick="openAdminManagement()">Admin Operations</button>
+    <button onclick="exportData()">Export CSV</button>
+    <button onclick="toggleDark()">Dark Mode</button>
+
+</div>
+
+<div class="charts">
+    <div class="chart-box"><canvas id="pieChart"></canvas></div>
+    <div class="chart-box"><canvas id="barChart"></canvas></div>
+</div>
+
+<h3>Subject Performance</h3>
+<div id="progress"></div>
+
+</div>
+
+<a href="/logout">
+<button style="position:fixed; bottom:20px; right:20px;">Logout</button>
+</a>
+
+</body>
+</html>

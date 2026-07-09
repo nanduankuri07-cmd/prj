@@ -1,0 +1,499 @@
+align the radio fields exact to the value
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial;
+    margin: 0;
+    background: linear-gradient(135deg,#fdf6f0,#f5e6d3);
+    color: #5a4a42;
+    
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+/* NAVBAR */
+.navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+.navbar h3{ margin: 0; color: #a47148; }
+.nav-links a{ margin-left: 20px; text-decoration: none; color: #5a4a42; font-weight: bold; }
+.nav-links a:hover{ color:#d8a47f; }
+
+/* WRAPPER */
+.wrapper{
+    margin-top: 90px;
+    margin-bottom: 40px;
+    width: 100%;
+    min-height: calc(100vh - 90px);  /* ✅ important */
+    display: flex;
+    justify-content: center;         /* horizontal center */
+    align-items: center;             /* vertical center */
+}
+
+/* FORM */
+form{
+    width:100%;
+    max-width:500px;
+    border:1px solid #e6d3c3;
+    padding:25px;
+    border-radius:15px;
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    max-height: none;
+    overflow-y: auto;
+}
+
+/* INPUT GROUP */
+.input-group{ position: relative; margin-bottom: 20px; }
+input, select{
+    width:100%;
+    padding:14px 12px;
+    border:1px solid #e0cfc2;
+    border-radius:10px;
+    background:#fffdfb;
+    font-size:14px;
+    transition: all 0.3s ease;
+}
+.input-group label{
+    position:absolute;
+    top:50%;
+    left:12px;
+    transform: translateY(-50%);
+    background:#fffdfb;
+    padding:0 5px;
+    color:#9c7c6b;
+    font-size:14px;
+    transition: 0.3s;
+    pointer-events:none;
+}
+input:focus, select:focus{
+    outline:none;
+    border-color:#d8a47f;
+    box-shadow:0 0 12px rgba(216,164,127,0.4);
+    transform: scale(1.02);
+    animation: glow 0.4s ease;
+}
+input:focus + label,
+input:not(:placeholder-shown) + label,
+select:focus + label,
+select:valid + label{
+    top:-8px;
+    font-size:12px;
+    color:#d8a47f;
+}
+@keyframes glow{
+    0%{ box-shadow:0 0 0 rgba(216,164,127,0); }
+    100%{ box-shadow:0 0 15px rgba(216,164,127,0.5); }
+}
+input[type="submit"]{
+    background:#d8a47f;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+input[type="submit"]:hover{ background:#c38e6b; }
+
+/* SUBJECT BLOCK */
+.subject-block{
+    border-bottom:1px solid #f0e2d8;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:8px;
+    background:#fffaf6;
+}
+
+/* BACKGROUND TEXT */
+.bg-text{
+    position: fixed;
+    top: 50%;
+    right: -100%;
+    transform: translateY(-50%);
+    font-size: 100px;
+    color: rgba(195,142,109,0.08);
+    white-space: nowrap;
+    animation: slide 25s linear infinite;
+}
+@keyframes slide{
+    0%{ right:-100%; }
+    100%{ right:120%; }
+}
+
+/* IMAGES */
+.bg-illustration{
+    position: fixed;
+    bottom: 40px;
+    right: 60px;
+    width: 200px;
+    height: 200px;
+    background: url('https://cdn-icons-png.flaticon.com/512/3135/3135755.png') no-repeat center/contain;
+    opacity: 0.15;
+}
+.bg-illustration2{
+    position: fixed;
+    top: 80px;
+    left: 60px;
+    width: 180px;
+    height: 180px;
+    background: url('https://cdn-icons-png.flaticon.com/512/4140/4140047.png') no-repeat center/contain;
+    opacity: 0.12;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px){
+    .wrapper{ margin-top: 80px; padding: 10px; }
+    form{ width: 95%; padding: 15px; max-height: none; }
+    .navbar{ flex-direction: column; align-items: flex-start; }
+    .nav-links{ margin-top: 5px; }
+    .nav-links a{ margin-left: 0; margin-right: 10px; }
+    .bg-text{ font-size: 40px; }
+    .bg-illustration,.bg-illustration2{ width: 120px; height: 120px; opacity: 0.08; }
+    input, select{ font-size: 16px; }
+}
+.wrapper{
+    margin-top: 90px;
+    margin-bottom: 40px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;   /* ✅ ADD THIS */
+}
+/* RADIO GROUP */
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+/* EACH OPTION */
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* FIX RADIO SIZE */
+.radio-group input[type="radio"] {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+@media (max-width: 768px){
+    .wrapper{ margin-top: 80px; padding: 10px; }
+    form{ width: 95%; padding: 15px; max-height: none; }
+    .navbar{ flex-direction: column; align-items: flex-start; }
+    .nav-links{ margin-top: 5px; }
+    .nav-links a{ margin-left: 0; margin-right: 10px; }
+    .bg-text{ font-size: 40px; }
+
+    /* ✅ ADD THIS FIX */
+    .bg-text,
+    .bg-illustration,
+    .bg-illustration2{
+        display: none;
+    }
+
+    input, select{ font-size: 16px; }
+}
+</style>
+<script>
+
+// ================= RESET AFTER YEAR =================
+function resetAfterYear(){
+    document.getElementById("section").innerHTML = "<option value='' disabled selected>Select Section</option>";
+    document.getElementById("section").disabled = true;
+
+    document.getElementById("semester").innerHTML = "<option value='' disabled selected>Select Semester</option>";
+    document.getElementById("semester").disabled = true;
+
+    document.getElementById("subjectsContainer").innerHTML = "";
+}
+
+
+// ================= LOAD SECTIONS =================
+function loadSections(){
+    let branch = document.getElementById("branch").value;
+    let year = document.getElementById("year").value;
+
+    let sectionDropdown = document.getElementById("section");
+    let semDropdown = document.getElementById("semester");
+
+    if(!branch || !year){
+        sectionDropdown.disabled = true;
+        return;
+    }
+
+    fetch("/get_sections", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({branch})
+    })
+    .then(res => res.json())
+    .then(data => {
+        sectionDropdown.disabled = false;
+        sectionDropdown.innerHTML = "<option value='' disabled selected>Select Section</option>";
+
+        data.forEach(s => {
+            sectionDropdown.innerHTML += `<option value="${s.section}">${s.section}</option>`;
+        });
+
+        semDropdown.disabled = true;
+        semDropdown.innerHTML = "<option value='' disabled selected>Select Semester</option>";
+        document.getElementById("subjectsContainer").innerHTML = "";
+    });
+}
+
+
+// ================= LOAD SEMESTERS =================
+function loadSemesters() {
+    let branch = document.getElementById("branch").value;
+    let section = document.getElementById("section").value;
+
+    if(!branch || !section){
+        return;
+    }
+
+    fetch("/get_semesters", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({branch, section})
+    })
+    .then(res => res.json())
+    .then(data => {
+        let semDropdown = document.getElementById("semester");
+
+        semDropdown.disabled = false;
+        semDropdown.innerHTML = "<option value='' disabled selected>Select Semester</option>";
+
+        data.forEach(item => {
+            semDropdown.innerHTML += `<option value="${item.semester}">${item.semester}</option>`;
+        });
+
+        document.getElementById("subjectsContainer").innerHTML = "";
+    });
+}
+
+
+// ================= LOAD SUBJECTS =================
+function loadSubjects() {
+    let userid = document.getElementById("userid").value;
+    let branch = document.getElementById("branch").value;
+    let year = document.getElementById("year").value;
+    let section = document.getElementById("section").value;
+    let semester = document.getElementById("semester").value;
+
+    if(!userid || !branch || !year || !section || !semester){
+        alert("Select all fields properly");
+        return;
+    }
+
+    fetch("/get_subjects", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({userid, branch, year, section, semester})
+    })
+    .then(res => res.json())
+    .then(data => {
+        let container = document.getElementById("subjectsContainer");
+        container.innerHTML = "";
+
+        if(data.length === 0){
+            container.innerHTML = "<p>No subjects found</p>";
+            return;
+        }
+
+        let questions = [
+            "Subject Knowledge: Does the faculty demonstrate a strong understanding of the subject matter?",
+            "Clarity of Explanation: Are the concepts explained in a clear and understandable manner?",
+            "Teaching Methodology: Does the faculty use appropriate teaching methods to engage students?",
+            "Organization of Content: Is the course content well-structured and organized?",
+            "Engagement in Class: Does the faculty actively involve students in the learning process?",
+            "Use of Teaching Aids: How effectively are teaching aids used to enhance learning?",
+            "Doubt Clarification: Are student doubts addressed effectively and in a timely manner?",
+            "Coverage of Syllabus: Is the entire syllabus covered adequately during the course?",
+            "Assessment & Feedback: Are internal assessments conducted fairly and feedback provided constructively?",
+            "Overall Effectiveness: Overall, how effective is the faculty in facilitating learning and understanding of the subject?"
+        ];
+
+        let ratings = [
+            {label: "Excellent", value: 4},
+            {label: "Good", value: 3},
+            {label: "Average", value: 2},
+            {label: "Poor", value: 1}
+        ];
+
+        data.forEach(sub => {
+            let div = document.createElement("div");
+            div.className = "subject-block";
+
+            let html = `<h4>${sub.subject_name} (${sub.faculty})</h4>`;
+
+            questions.forEach((q, index) => {
+                let qNum = index + 1;
+
+                html += `<p>${qNum}. ${q}</p>`;
+
+                html += `<div class="radio-group">`;
+
+            ratings.forEach(r => {
+               html += `
+             <label>
+            <input type="radio" name="q${qNum}_${sub.subject_id}" value="${r.value}">
+            <span>${r.label}</span>
+             </label>
+                `;
+                   });
+
+html += `</div>`;
+            });
+
+            div.innerHTML = html;
+            container.appendChild(div);
+        });
+    });
+}
+
+
+// ================= SUBMIT =================
+document.addEventListener("DOMContentLoaded", function(){
+    document.getElementById("feedbackForm").addEventListener("submit", function(e){
+        e.preventDefault();
+
+        let userid = document.getElementById("userid").value;
+        let branch = document.getElementById("branch").value;
+        let year = document.getElementById("year").value;
+        let semester = document.getElementById("semester").value;
+
+        let ratings = [];
+
+        document.querySelectorAll(".subject-block").forEach(div => {
+            let firstInput = div.querySelector("input");
+            if(!firstInput) return;
+
+            let subjectId = firstInput.name.split("_")[1];
+            let answers = {};
+
+            for(let i=1; i<=10; i++){
+                let selected = div.querySelector(`input[name="q${i}_${subjectId}"]:checked`);
+                if(selected){
+                    answers["q"+i] = selected.value;
+                }
+            }
+
+            if(Object.keys(answers).length === 10){
+                ratings.push({subjectid: subjectId, answers});
+            }
+        });
+
+        if(!userid || !branch || !year || !semester || ratings.length === 0){
+            alert("Please fill all fields");
+            return;
+        }
+
+        fetch("/submit_feedback",{
+            method:"POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({userid, branch, year, semester, ratings})
+        })
+        .then(res=>res.json())
+        .then(data=>{
+            if(data.status==="success"){
+                alert("Feedback submitted successfully!");
+                document.getElementById("feedbackForm").reset();
+                document.getElementById("subjectsContainer").innerHTML="";
+            }
+            else if(data.status==="duplicate"){
+                alert("Already submitted");
+            }
+            else{
+                alert(data.message);
+            }
+        });
+    });
+});
+
+</script>
+</head>
+
+<body>
+<!-- BACKGROUND -->
+<div class="bg-text">GIVE FEEDBACK GROW BETTER</div>
+<div class="bg-illustration"></div>
+<div class="bg-illustration2"></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h3>Feedback System</h3>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/admin">Admin</a>
+    </div>
+</div>
+
+<div class="wrapper">
+<h2>Student Feedback Form</h2>
+
+<form id="feedbackForm">
+
+<div class="input-group">
+    <input type="text" id="userid" required placeholder=" ">
+    <label>User ID</label>
+</div>
+<div class="input-group">
+    <select id="year" onchange="loadSemesters()" required>
+        <option value="" disabled selected hidden>Select Year</option>
+        <option value="1styear">1styear</option>
+        <option value="2ndyear">2ndyear</option>
+        <option value="3rdyear">3rdyear</option>
+        <option value="4thyear">4thyear</option>
+    </select>
+    <label>Year</label>
+</div>
+<div class="input-group">
+    <select id="branch" onchange="loadSections()" required>
+        <option value="" disabled selected hidden>Select Branch</option>
+        <option value="CSD">CSD</option>
+        <option value="CSE">CSE</option>
+    </select>
+    <label>Branch</label>
+</div>
+
+
+
+<div class="input-group">
+    <select id="section" onchange="loadSemesters()" disabled required></select>
+    <label>Section</label>
+</div>
+
+<div class="input-group">
+    <select id="semester" onchange="loadSubjects()" disabled required></select>
+    <label>Semester</label>
+</div>
+
+<div id="subjectsContainer"></div>
+
+<input type="submit" value="Submit Feedback">
+</form>
+</div>
+
+
+</body>
+</html>
